@@ -1,11 +1,12 @@
 package com.miejemplo.tasks;
 
-import com.miejemplo.ui.BarraSuperiorUI;
+import com.miejemplo.ui.CatalogoUI;
 import net.serenitybdd.annotations.Step;
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.Task;
-import net.serenitybdd.screenplay.actions.Click;
 import net.serenitybdd.screenplay.actions.Open;
+import net.serenitybdd.screenplay.matchers.WebElementStateMatchers;
+import net.serenitybdd.screenplay.waits.WaitUntil;
 
 public class AbrirCatalogoTask implements Task {
 
@@ -20,7 +21,7 @@ public class AbrirCatalogoTask implements Task {
 	public <T extends Actor> void performAs(T actor) {
 		actor.attemptsTo(
 				Open.url(urlBase),
-				Click.on(BarraSuperiorUI.PRODUCT_STORE)
+				WaitUntil.the(CatalogoUI.CONTENEDOR_CATALOGO, WebElementStateMatchers.isVisible()).forNoMoreThan(15).seconds()
 		);
 	}
 

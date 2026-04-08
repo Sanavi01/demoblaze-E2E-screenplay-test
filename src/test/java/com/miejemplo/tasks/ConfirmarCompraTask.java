@@ -1,10 +1,13 @@
 package com.miejemplo.tasks;
 
+import com.miejemplo.ui.ConfirmacionCompraUI;
 import com.miejemplo.ui.FormularioCompraUI;
 import net.serenitybdd.annotations.Step;
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.Task;
 import net.serenitybdd.screenplay.actions.Click;
+import net.serenitybdd.screenplay.matchers.WebElementStateMatchers;
+import net.serenitybdd.screenplay.waits.WaitUntil;
 
 public class ConfirmarCompraTask implements Task {
 
@@ -12,7 +15,9 @@ public class ConfirmarCompraTask implements Task {
 	@Override
 	public <T extends Actor> void performAs(T actor) {
 		actor.attemptsTo(
-				Click.on(FormularioCompraUI.PURCHASE)
+				WaitUntil.the(FormularioCompraUI.PURCHASE, WebElementStateMatchers.isClickable()).forNoMoreThan(15).seconds(),
+				Click.on(FormularioCompraUI.PURCHASE),
+				WaitUntil.the(ConfirmacionCompraUI.MODAL_CONFIRMACION, WebElementStateMatchers.isVisible()).forNoMoreThan(15).seconds()
 		);
 	}
 

@@ -5,6 +5,8 @@ import net.serenitybdd.annotations.Step;
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.Task;
 import net.serenitybdd.screenplay.actions.Enter;
+import net.serenitybdd.screenplay.matchers.WebElementStateMatchers;
+import net.serenitybdd.screenplay.waits.WaitUntil;
 
 import java.util.Map;
 
@@ -20,6 +22,7 @@ public class CompletarFormularioCompraTask implements Task {
 	@Override
 	public <T extends Actor> void performAs(T actor) {
 		actor.attemptsTo(
+				WaitUntil.the(FormularioCompraUI.NAME, WebElementStateMatchers.isVisible()).forNoMoreThan(15).seconds(),
 				Enter.theValue(datos.get("nombre")).into(FormularioCompraUI.NAME),
 				Enter.theValue(datos.get("pais")).into(FormularioCompraUI.COUNTRY),
 				Enter.theValue(datos.get("ciudad")).into(FormularioCompraUI.CITY),
